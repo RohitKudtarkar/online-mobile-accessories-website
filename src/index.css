@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================
+   3D DEPTH & ENTRANCE ANIMATIONS
+   ========================================= */
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.group:hover .hover-pop-z {
+  transform: translate3d(0, -6px, 24px) scale(1.07);
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale3d(1.08, 1.08, 1) translate3d(-1%, -1%, 0);
+  }
+}
+
+@keyframes levitate3d {
+  0%, 100% {
+    transform: translate3d(0, 0px, 16px);
+  }
+  50% {
+    transform: translate3d(0, -5px, 24px);
+  }
+}
+
+@keyframes fadeUpIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, -18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes riseUpHero {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 32px, -24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideLeftToRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 12s ease-out forwards;
+}
+
+.animate-levitate-3d {
+  animation: levitate3d 4.2s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeUpIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUpIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUpIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.animate-rise-hero {
+  animation: riseUpHero 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.animate-slide-right {
+  animation: slideLeftToRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-gradient-text {
+  background-size: 200% 200%;
+  animation: gradientShift 5s ease infinite;
+}
+
+/* Card Elevation (Flat transform-style so child hover/lift/shadows never get blocked) */
+.card-3d {
+  will-change: transform, box-shadow;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+}
+
+.card-3d:hover {
+  transform: translateY(-6px);
+}
+
+/* Tactile 3D Button Depth */
+.btn-3d {
+  will-change: transform, box-shadow;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.22), 0 8px 18px -4px rgba(37, 99, 235, 0.38);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.2s ease,
+              background-color 0.2s ease;
+}
+
+.btn-3d:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 7px 0 rgba(15, 23, 42, 0.22), 0 16px 26px -4px rgba(37, 99, 235, 0.55);
+}
+
+.btn-3d:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 2px 0 rgba(15, 23, 42, 0.25), 0 4px 10px -2px rgba(37, 99, 235, 0.32);
+}
+
+.card-lift {
+  will-change: transform, box-shadow;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-6px);
+}
+
+.btn-lift {
+  will-change: transform, box-shadow;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.2s ease,
+              background-color 0.2s ease;
+}
+
+.btn-lift:hover {
+  transform: translateY(-2.5px) scale(1.02);
+}
+
+.btn-lift:active {
+  transform: translateY(1px) scale(0.98);
+}
